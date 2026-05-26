@@ -102,7 +102,7 @@ python3 generate_index.py > "$OUTPUT_DIR/index.json"
 git checkout gh-pages
 git rm -rf .
 cp -R "$OUTPUT_DIR"/* .
-git add {3,4,5,6}.* index.html index.json
+git add {3,4,5,6,7}.* index.html index.json
 git commit -m "chore: regenerate gh-pages release index"
 git push -u origin gh-pages
 

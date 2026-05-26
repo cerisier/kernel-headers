@@ -36,6 +36,8 @@ for version in "${KERNEL_VERSIONS[@]}"; do
         DOCKERFILE="5.x/Dockerfile"
     elif [[ "$version" == 6.* ]]; then
         DOCKERFILE="6.x/Dockerfile"
+	elif [[ "$version" == 7.* ]]; then
+		DOCKERFILE="7.x/Dockerfile"
     else
         echo "Unsupported version: $version"
         continue
