@@ -1,0 +1,4 @@
+interface:
+  display_name: "Update Kernel Headers"
+  short_description: "Refresh and publish Linux kernel header releases"
+  default_prompt: "Use $update-kernel-headers to refresh and publish Linux kernel header versions."
