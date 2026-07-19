@@ -24,8 +24,8 @@ for header_dir in "${header_dirs[@]}"; do
 
         assets=()
 
-        tar czf "${tag_name}.tar.gz" -C "build" "$version"
-        tar cf - -C "build" "$version" | zstd -19 -o "${tag_name}.tar.zst"
+        COPYFILE_DISABLE=1 tar czf "${tag_name}.tar.gz" --no-xattrs -C "build" "$version"
+        COPYFILE_DISABLE=1 tar cf - --no-xattrs -C "build" "$version" | zstd -19 -o "${tag_name}.tar.zst"
 
         sha256sum "${tag_name}.tar.gz" >> sha256sums.txt
         sha256sum "${tag_name}.tar.zst" >> sha256sums.txt
@@ -38,8 +38,8 @@ for header_dir in "${header_dirs[@]}"; do
                 arch_name=$(basename "$sub_dir")
                 archive_name="${version}-${arch_name}"
 
-                tar czf "${archive_name}.tar.gz" -C "$(dirname "$sub_dir")" "$arch_name"
-                tar cf - -C "$(dirname "$sub_dir")" "$arch_name" | zstd -19 -o "${archive_name}.tar.zst"
+                COPYFILE_DISABLE=1 tar czf "${archive_name}.tar.gz" --no-xattrs -C "$(dirname "$sub_dir")" "$arch_name"
+                COPYFILE_DISABLE=1 tar cf - --no-xattrs -C "$(dirname "$sub_dir")" "$arch_name" | zstd -19 -o "${archive_name}.tar.zst"
 
                 sha256sum "${archive_name}.tar.gz" >> sha256sums.txt
                 sha256sum "${archive_name}.tar.zst" >> sha256sums.txt
