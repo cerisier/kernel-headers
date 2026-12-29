@@ -20,7 +20,8 @@ RUN wget https://cdn.kernel.org/pub/linux/kernel/v${KERNEL_VERSION%%.*}.x/linux-
 
 WORKDIR /usr/src/linux-${KERNEL_VERSION}
 
-RUN mkdir -p /build && \
+RUN set -e; \
+    mkdir -p /build; \
     for arch in \
         alpha \
         arc \
@@ -38,8 +39,12 @@ RUN mkdir -p /build && \
         sparc \
         x86; do \
         if [ -d arch/$arch ]; then \
-            echo "Building headers for $arch..." && \
+            echo "Building headers for $arch..."; \
             make ARCH=$arch headers_install INSTALL_HDR_PATH=/build/$arch; \
+            cp -a COPYING /build/$arch/; \
+            if [ -d LICENSES ]; then \
+                cp -a LICENSES /build/$arch/; \
+            fi; \
         fi \
     done
 
