@@ -41,6 +41,9 @@ All versions >= 3.0
 
 ### Distributed Tarballs
 
+Each architecture directory in newly built archives contains the installed headers in
+`include/` and the matching kernel source's `COPYING` and, where available, `LICENSES/`.
+
 This project distributes headers for the latest patch of each minor kernel version. Previously generated headers are retained, so from the date of this project’s release onward, this repository will provide headers for all kernel versions.
 
 Visit https://cerisier.github.io/kernel-headers/
